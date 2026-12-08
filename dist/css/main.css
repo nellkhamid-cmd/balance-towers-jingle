@@ -136,7 +136,6 @@ button { font: inherit; color: inherit; }
 .hero__body { align-self: center; padding-block: 32px; }
 .hero__title { font-family: "Muller Next Expanded", "Muller", system-ui, sans-serif; font-weight: 800; text-transform: uppercase; font-size: clamp(28px, 3.5vw, 56px); line-height: 1.06; }
 .hero__offer { margin-top: clamp(22px, 3.1vh, 38px); font-size: clamp(24px, 2.35vw, 38px); line-height: 1.12; font-weight: 300; }
-.hero__sub { margin-top: 10px; font-size: clamp(17px, 1.3vw, 20px); color: rgba(255, 255, 255, .9); max-width: min(44vw, 540px); text-wrap: balance; line-height: 1.35; }
 .hero__deal { margin-top: clamp(18px, 2.4vh, 28px); font-size: clamp(16px, 1.4vw, 21px); font-weight: 300; color: rgba(255, 255, 255, .92); }
 .hero__deal b { font-weight: 500; color: var(--lime); white-space: nowrap; }
 .hero__deal .dot { display: inline-block; width: 5px; height: 5px; margin: 0 12px; border-radius: 50%; background: var(--lime); vertical-align: 2px; }
@@ -188,7 +187,6 @@ button { font: inherit; color: inherit; }
   .hero__body { align-self: end; padding-block: clamp(120px, 30svh, 345px) max(28px, 5svh); }
   .hero__title { font-size: clamp(18px, 6.1vw, 30px); line-height: 1.08; }
   .hero__offer { font-size: clamp(22px, 5.8vw, 30px); margin-top: 20px; }
-  .hero__sub { font-size: 16px; max-width: 365px; }
   .hero__deal { font-size: 15px; margin-top: 16px; }
   .hero__deal .dot { margin: 0 8px; }
   .hero__cta { margin-top: 24px; gap: 10px; }
@@ -210,7 +208,6 @@ button { font: inherit; color: inherit; }
   .hero__body { padding-block: 48px 24px; }
   .hero__title { font-size: 24px; }
   .hero__offer { font-size: 22px; }
-  .hero__sub { font-size: 16px; }
 }
 
 /* Появление первого экрана при загрузке */
