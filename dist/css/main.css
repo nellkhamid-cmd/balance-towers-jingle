@@ -24,7 +24,6 @@
   --dark: #0B0B0C;
   --line: rgba(11, 11, 12, .1);
 
-  --r-xl: 28px;
   --r-lg: 20px;
   --r-btn: 10px;
 
@@ -53,7 +52,6 @@ a { color: inherit; }
 button { font: inherit; color: inherit; }
 ::selection { background: var(--lime); color: var(--ink); }
 :focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }
-.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .skip { position: absolute; left: 8px; top: -60px; z-index: 100; padding: 10px 14px; background: var(--ink); color: #fff; border-radius: 8px; }
 .skip:focus { top: 8px; }
 .wrap { width: 100%; max-width: var(--maxw); margin-inline: auto; padding-inline: var(--gutter); }
@@ -83,18 +81,10 @@ button { font: inherit; color: inherit; }
   -webkit-tap-highlight-color: transparent;
 }
 .btn--sm { min-height: 44px; padding: 0 20px; font-size: 15px; }
-.btn--block { display: flex; width: 100%; }
 .btn--lime { background: var(--lime); color: var(--ink); }
-.btn--white { background: #fff; color: var(--ink); }
-.btn--line { background: transparent; color: #fff; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .45); }
-.btn--line-dark { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
 @media (hover: hover) {
   .btn--lime:hover { background: var(--lime-hover); }
-  .btn--white:hover { background: var(--lime); }
-  .btn--line:hover { box-shadow: inset 0 0 0 1px #fff; }
-  .btn--line-dark:hover { box-shadow: inset 0 0 0 1px var(--ink); }
 }
-.btn[aria-busy="true"] { pointer-events: none; opacity: .7; }
 
 .glass {
   background: rgba(255, 255, 255, .18);
@@ -340,77 +330,6 @@ button { font: inherit; color: inherit; }
   .dock.is-on { transform: none; }
   .dock .btn { width: 100%; box-shadow: 0 12px 30px rgba(0, 0, 0, .3); }
   .foot { padding-bottom: calc(100px + env(safe-area-inset-bottom)); }
-}
-
-/* =========================================================================
-   Окно заявки «Получить предложение»
-   ========================================================================= */
-.modal {
-  width: min(880px, calc(100% - 24px)); max-height: calc(100dvh - 24px); padding: 0; border: 0;
-  border-radius: var(--r-xl); background: #fff; color: var(--ink); overflow: auto;
-  overscroll-behavior: contain;
-}
-.modal::backdrop { background: rgba(11, 11, 12, .6); }
-.modal[open] { display: grid; }
-@media (prefers-reduced-motion: no-preference) {
-  .modal[open] { animation: rise .45s var(--ease); }
-}
-.modal__x { position: absolute; right: 14px; top: 14px; z-index: 2; display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .92); cursor: pointer; }
-.modal__x svg { width: 20px; height: 20px; }
-.modal__media { display: none; }
-.modal__media img { width: 100%; height: 100%; object-fit: cover; }
-.modal__body { padding: clamp(28px, 4vw, 48px); min-width: 0; }
-.modal__title { font-size: clamp(23px, 2.1vw, 30px); line-height: 1.1; text-transform: uppercase; padding-right: 40px; text-wrap: balance; }
-.modal__sub { margin-top: 10px; color: var(--ink-2); }
-@media (min-width: 820px) {
-  .modal[open] { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); }
-  .modal__media { display: block; position: relative; }
-  .modal__media img { position: absolute; inset: 0; object-position: 50% 30%; }
-}
-.form { display: grid; gap: 16px; min-width: 0; }
-.form .modal__sub { margin: 0 0 4px; line-height: 1.35; }
-.field { display: grid; gap: 6px; min-width: 0; }
-.field input {
-  width: 100%; height: 56px; padding: 0 18px; border: 1px solid transparent; border-radius: var(--r-btn);
-  background: var(--bg-2); color: var(--ink); font: inherit; font-size: 17px; transition: border-color .2s, background .2s;
-}
-.field input:focus { outline: none; border-color: var(--ink); background: #fff; }
-.field input[aria-invalid="true"] { border-color: #D2401E; }
-.field__err { color: #C2381A; font-size: 14px; }
-.field__err[hidden] { display: none; }
-.check { position: relative; display: flex; gap: 12px; font-size: 14px; line-height: 1.4; color: var(--ink-2); cursor: pointer; }
-.check input { position: absolute; opacity: 0; width: 22px; height: 22px; margin: 0; }
-.check__box { flex: none; width: 22px; height: 22px; border-radius: 6px; background: var(--bg-2); box-shadow: inset 0 0 0 1px var(--line); position: relative; }
-.check input:checked + .check__box { background: var(--lime); box-shadow: none; }
-.check input:checked + .check__box::after { content: ""; position: absolute; left: 7px; top: 3px; width: 7px; height: 12px; border-right: 2px solid var(--ink); border-bottom: 2px solid var(--ink); transform: rotate(45deg); }
-.check input:focus-visible + .check__box { outline: 2px solid var(--ink); outline-offset: 2px; }
-.check input[aria-invalid="true"] + .check__box { box-shadow: inset 0 0 0 2px #D2401E; }
-.check a { color: var(--ink); text-underline-offset: 2px; }
-.form .btn { margin-top: 6px; }
-.form__status { font-size: 14px; color: var(--ink-2); }
-.form__status:empty { display: none; }
-.form[hidden], .success[hidden] { display: none; }
-.success { display: grid; justify-items: start; gap: 6px; outline: none; }
-.success__ico { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--lime); margin-bottom: 12px; }
-.success__ico svg { width: 26px; height: 26px; }
-.success .btn { margin-top: 18px; }
-.trap { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
-html:has(dialog[open]) { overflow: hidden; }
-[hidden] { display: none !important; }
-
-@media (max-width: 540px) {
-  .modal__body { padding: 32px 20px 24px; }
-  .modal__x { right: 6px; top: 6px; }
-  .modal__title { padding-right: 20px; font-size: clamp(20px, 5.7vw, 26px); }
-  .form { gap: 13px; }
-}
-@media (max-height: 640px) and (max-width: 540px) {
-  .modal__body { padding: 22px 16px 18px; }
-  .modal__title { font-size: 19px; padding-right: 30px; }
-  .modal__sub { font-size: 16px; }
-  .form { gap: 10px; }
-  .form .btn, .field input { height: 48px; min-height: 48px; }
-  .modal__x { right: 3px; top: 3px; }
 }
 
 /* ---------- Мягкое появление при прокрутке ---------- */

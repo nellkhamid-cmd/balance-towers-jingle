@@ -35,7 +35,7 @@ if (window.YM_ID) {
 <header class="bar" id="bar">
   <div class="wrap bar__in">
     <a class="bar__logo" href="#top" aria-label="Баланс Тауэрс — наверх"><img src="img/logo-head.svg" alt="Баланс Тауэрс" width="267" height="53"></a>
-    <button class="btn btn--lime btn--sm" type="button" data-catalog>Получить предложение</button>
+    <a class="btn btn--lime btn--sm" href="#quiz">Получить предложение</a>
   </div>
 </header>
 
@@ -134,7 +134,7 @@ if (window.YM_ID) {
       <div class="wrap player__wrap">
         <div class="player__plate" data-fade>
           <p class="player__title">Высота,<br>которая<br>вдохновляет</p>
-          <button class="btn btn--lime player__btn" type="button" data-catalog aria-haspopup="dialog">Получить предложение</button>
+          <a class="btn btn--lime player__btn" href="#quiz">Получить предложение</a>
         </div>
       </div>
     </div>
@@ -163,53 +163,6 @@ if (window.YM_ID) {
 
 <!-- Мобильная кнопка -->
 <div class="dock" id="dock"><a class="btn btn--lime" href="#quiz">Получить предложение</a></div>
-
-<!-- =================== Окно заявки: каталог =================== -->
-<dialog class="modal" id="modal" aria-labelledby="modal-title">
-  <button class="modal__x" type="button" data-close aria-label="Закрыть">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 5l14 14M19 5L5 19"/></svg>
-  </button>
-  <div class="modal__media" aria-hidden="true"><img src="img/towers.webp" alt="" loading="lazy"></div>
-  <div class="modal__body">
-    <form class="form" id="leadForm" method="post" novalidate>
-      <label class="trap" aria-hidden="true">Не заполняйте<input name="website" tabindex="-1" autocomplete="off"></label>
-      <p class="modal__title" id="modal-title">Получите каталог квартир с&nbsp;высокими потолками</p>
-      <p class="modal__sub">Пришлём планировки, актуальные цены и&nbsp;условия новогодней распродажи</p>
-
-      <label class="field"><span class="sr">Ваше имя</span>
-        <input name="name" id="f-name" maxlength="80" type="text" autocomplete="name" placeholder="Ваше имя" required>
-        <span class="field__err" id="f-name-err" hidden>Как к вам обращаться?</span>
-      </label>
-      <label class="field"><span class="sr">Телефон</span>
-        <input name="phone" id="f-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (000) 000-00-00" required>
-        <span class="field__err" id="f-phone-err" hidden>Проверьте номер телефона</span>
-      </label>
-      <label class="field"><span class="sr">Email, необязательно</span>
-        <input name="email" id="f-email" maxlength="120" type="email" autocomplete="email" placeholder="Email (необязательно)">
-        <span class="field__err" id="f-email-err" hidden>Проверьте адрес почты</span>
-      </label>
-
-      <label class="check"><input type="checkbox" required name="consent" id="f-consent"><span class="check__box" aria-hidden="true"></span>
-        <span>Я даю <a href="https://3.sm-balancetowers.ru/processing-personal-data" target="_blank" rel="noopener">согласие</a> на обработку моих персональных данных согласно <a href="https://3.sm-balancetowers.ru/privacy-policy" target="_blank" rel="noopener">политике конфиденциальности</a></span></label>
-      <span class="field__err" id="f-consent-err" hidden>Нужно согласие на обработку данных</span>
-      <label class="check"><input type="checkbox" required name="ads_consent" id="f-ads"><span class="check__box" aria-hidden="true"></span>
-        <span>Я даю <a href="https://3.sm-balancetowers.ru/advertising-information-material" target="_blank" rel="noopener">согласие</a> на получение рекламной и информационной рассылки</span></label>
-      <span class="field__err" id="f-ads-err" hidden>Нужно согласие на рассылку</span>
-
-      <input type="hidden" name="utm_source"><input type="hidden" name="utm_medium"><input type="hidden" name="utm_campaign"><input type="hidden" name="utm_content"><input type="hidden" name="utm_term">
-
-      <div id="captcha" hidden></div>
-      <button class="btn btn--lime btn--block" type="submit">Получить предложение</button>
-      <p class="form__status" role="status" aria-live="polite"></p>
-    </form>
-    <div class="success" id="success" tabindex="-1" hidden>
-      <span class="success__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
-      <p class="modal__title">Заявка принята</p>
-      <p class="modal__sub">Менеджер свяжется с вами в рабочее время: пн–пт, 9:00–18:00.</p>
-      <button class="btn btn--line-dark" type="button" data-close>Вернуться на сайт</button>
-    </div>
-  </div>
-</dialog>
 
 <script src="js/main.js"></script>
 </body>
